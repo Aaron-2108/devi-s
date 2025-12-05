@@ -1,4 +1,6 @@
-/* Reset */
+/* -----------------------------------
+   Reset and Root
+----------------------------------- */
 * {
     margin: 0;
     padding: 0;
@@ -6,41 +8,91 @@
     font-family: Arial, sans-serif;
 }
 
-/* Global styling */
-body {
-    background: #fafafa;
-    color: #333;
-    line-height: 1.6;
+:root {
+    --bg: #fafafa;
+    --text: #333;
+    --primary: #222;
+    --primary-light: #444;
+    --border: #ddd;
+    --card-bg: #fff;
+    --shadow: rgba(0,0,0,0.12);
+    --hover-shadow: rgba(0,0,0,0.22);
 }
 
-/* Header */
+/* Dark mode */
+.dark {
+    --bg: #1d1d1d;
+    --text: #e5e5e5;
+    --primary: #f2f2f2;
+    --primary-light: #fff;
+    --card-bg: #2b2b2b;
+    --border: #444;
+    --shadow: rgba(255,255,255,0.08);
+    --hover-shadow: rgba(255,255,255,0.16);
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    transition: background 0.3s, color 0.3s;
+}
+
+/* Fade-in animation */
+.fade {
+    animation: fadeIn 0.8s ease forwards;
+    opacity: 0;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* -----------------------------------
+   Header
+----------------------------------- */
 header {
     text-align: center;
-    padding: 40px 10px;
+    padding: 45px 10px;
     background: linear-gradient(to bottom, #ffffff, #f1f1f1);
-    border-bottom: 1px solid #ddd;
+    border-bottom: 1px solid var(--border);
+}
+
+.dark header {
+    background: linear-gradient(to bottom, #2c2c2c, #1e1e1e);
 }
 
 header h1 {
-    font-size: 32px;
-    letter-spacing: 1px;
-    margin-bottom: 8px;
+    font-size: 34px;
+    margin-bottom: 10px;
 }
 
 header p {
-    font-size: 17px;
-    color: #555;
+    font-size: 18px;
 }
 
-
-/* Navigation */
+/* -----------------------------------
+   Navigation
+----------------------------------- */
 nav {
     display: flex;
     justify-content: center;
     gap: 25px;
-    background: #222;
+    background: var(--primary);
     padding: 14px 0;
-    border-bottom: 2px solid #111;
+    border-bottom: 2px solid var(--primary-light);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+/* Mobile nav */
+@media(max-width: 600px) {
+    nav {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
 }
 
 nav a {
@@ -49,75 +101,99 @@ nav a {
     font-size: 16px;
     padding: 8px 14px;
     border-radius: 4px;
-    transition: 0.25s ease;
+    transition: 0.25s;
 }
 
 nav a:hover,
 nav a.active {
     background: #fff;
-    color: #222;
+    color: var(--primary);
     transform: translateY(-2px);
 }
 
-
-/* Hero Section */
+/* -----------------------------------
+   Hero Section
+----------------------------------- */
 #hero {
     text-align: center;
-    padding: 80px 20px;
-    background: linear-gradient(135deg, #e9e9e9, #dcdcdc);
+    padding: 90px 20px;
+    background: linear-gradient(135deg, #ebebeb, #dcdcdc);
+}
+
+.dark #hero {
+    background: linear-gradient(135deg, #2b2b2b, #232323);
 }
 
 #hero h2 {
-    font-size: 26px;
+    font-size: 28px;
     margin-bottom: 20px;
-    color: #222;
 }
 
 .btn {
     display: inline-block;
     padding: 12px 20px;
     margin: 8px;
-    background: #222;
+    background: var(--primary);
     color: #fff;
     text-decoration: none;
     border-radius: 4px;
-    box-shadow: 0 3px 6px rgba(0,0,0,0.18);
+    box-shadow: 0 3px 6px var(--shadow);
     transition: 0.25s ease;
 }
 
 .btn:hover {
-    background: #444;
+    background: var(--primary-light);
     transform: translateY(-2px);
 }
 
-
-/* Section Layouts */
+/* -----------------------------------
+   Sections
+----------------------------------- */
 section {
-    padding: 50px 20px;
+    padding: 60px 20px;
+    max-width: 1100px;
+    margin: auto;
 }
 
 section h2 {
-    font-size: 24px;
+    font-size: 26px;
     margin-bottom: 18px;
-    color: #111;
 }
 
 section p,
 section ul {
-    font-size: 17px;
-    color: #333;
+    font-size: 18px;
     max-width: 900px;
     margin: 0 auto;
 }
 
-/* Services List */
-#services ul {
-    list-style: disc;
-    padding-left: 30px;
+/* -----------------------------------
+   Services (Card Layout)
+----------------------------------- */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+    margin-top: 25px;
 }
 
+.service-card {
+    background: var(--card-bg);
+    padding: 22px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px var(--shadow);
+    border: 1px solid var(--border);
+    transition: 0.25s;
+}
 
-/* Gallery grid */
+.service-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 16px var(--hover-shadow);
+}
+
+/* -----------------------------------
+   Gallery
+----------------------------------- */
 .grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -127,33 +203,34 @@ section ul {
 
 .grid img {
     width: 100%;
-    height: 190px;
+    height: 200px;
     object-fit: cover;
     border-radius: 8px;
-    border: 1px solid #ccc;
+    border: 1px solid var(--border);
+    box-shadow: 0 3px 6px var(--shadow);
     transition: 0.3s ease;
-    box-shadow: 0 3px 6px rgba(0,0,0,0.15);
 }
 
 .grid img:hover {
-    transform: scale(1.03);
-    box-shadow: 0 5px 12px rgba(0,0,0,0.25);
+    transform: scale(1.04);
+    box-shadow: 0 5px 14px var(--hover-shadow);
 }
 
-
-/* Contact */
+/* -----------------------------------
+   Contact
+----------------------------------- */
 #contact p {
-    margin-bottom: 12px;
-    font-size: 17px;
+    margin-bottom: 15px;
 }
 
-
-/* Footer */
+/* -----------------------------------
+   Footer
+----------------------------------- */
 footer {
     text-align: center;
-    padding: 18px;
-    background: #222;
+    padding: 20px;
+    background: var(--primary);
     color: #fff;
-    font-size: 14px;
-    margin-top: 20px;
+    font-size: 15px;
+    margin-top: 30px;
 }
